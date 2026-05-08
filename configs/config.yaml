@@ -1,0 +1,81 @@
+benchmark:
+  enable: true
+  print_per_frame_stats: false
+  warmup_frames: 10
+camera_motion:
+  enable_compensation: true
+  flow_grid_size: 20
+  flow_threshold: 2.0
+  method: optflow
+  motion_inlier_threshold: 3.0
+  smoothing_window: 5
+  use_global_motion: true
+dataset:
+  annotations_dir: annotations
+  person_class_ids:
+  - 1
+  - 2
+  root_dir: /home/udit/Desktop/Person_Detection/VisDrone2019-MOT-val
+  sequences_dir: sequences
+  target_class_id: 0
+detection:
+  conf_threshold: 0.35
+  input_size:
+  - 960
+  - 960
+  iou_threshold: 0.45
+  max_detections: 300
+  model_name: models/best.pt
+  overlap_ratio: 0.2
+  slice_height: 480
+  slice_width: 480
+  small_object_threshold: 32
+  use_p2: true
+  use_sahi: false
+  min_box_area: 400  # Minimum 20x20 pixels for valid person
+edge_optimization:
+  batch_size: 1
+  max_memory_mb: 4000
+  target_device: jetson
+  use_fp16: false
+  use_tensorrt: false
+inference:
+  end_frame: -1
+  output_fps: 30
+  output_video_name: tracking_output.mp4
+  sequence: uav0000117_02622_v
+  start_frame: 0
+logging:
+  level: INFO
+  log_dir: outputs/logs
+  save_to_file: true
+tracking:
+  ap_thresh: 0.6
+  match_thresh: 0.8
+  max_age: 30
+  method: bytetrack
+  min_track_length: 1
+  proximity_thresh: 0.5
+  std_weight_position: 0.1
+  std_weight_velocity: 0.05
+  track_buffer: 30
+  track_thresh: 0.25
+visualization:
+  box_color:
+  - 0
+  - 255
+  - 0
+  box_thickness: 2
+  output_dir: outputs
+  show_confidence: true
+  show_fps: true
+  text_color:
+  - 255
+  - 255
+  - 255
+  text_thickness: 1
+  trajectory_color:
+  - 255
+  - 0
+  - 0
+  trajectory_length: 20
