@@ -13,9 +13,7 @@ class DatasetConfig:
     """Dataset configuration."""
     root_dir: str
     sequences_dir: str
-    annotations_dir: str
     person_class_ids: list = field(default_factory=lambda: [1, 2])
-    target_class_id: int = 0
 
 
 @dataclass
@@ -30,20 +28,16 @@ class DetectionConfig:
     slice_height: int = 480
     slice_width: int = 480
     overlap_ratio: float = 0.2
-    small_object_threshold: int = 32
-    use_p2: bool = True
     min_box_area: int = 0  # Minimum box area in pixels
 
 
 @dataclass
 class TrackingConfig:
     """Tracking configuration."""
-    method: str = "bytetrack"
     track_thresh: float = 0.5
     track_buffer: int = 30
     match_thresh: float = 0.8
     proximity_thresh: float = 0.5
-    ap_thresh: float = 0.6
     std_weight_position: float = 0.1
     std_weight_velocity: float = 0.05
     min_track_length: int = 3
@@ -79,11 +73,7 @@ class VisualizationConfig:
 @dataclass
 class EdgeOptimizationConfig:
     """Edge deployment configuration."""
-    target_device: str = "jetson"
     use_fp16: bool = False
-    use_tensorrt: bool = False
-    batch_size: int = 1
-    max_memory_mb: int = 4000
 
 
 @dataclass
@@ -92,7 +82,6 @@ class InferenceConfig:
     sequence: str = "uav0000117_02622_v"
     start_frame: int = 0
     end_frame: int = -1
-    output_video_name: str = "tracking_output.mp4"
     output_fps: int = 30
 
 

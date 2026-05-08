@@ -11,13 +11,11 @@ camera_motion:
   smoothing_window: 5
   use_global_motion: true
 dataset:
-  annotations_dir: annotations
+  root_dir: /home/udit/Desktop/Person_Detection/VisDrone2019-MOT-val
+  sequences_dir: sequences
   person_class_ids:
   - 1
   - 2
-  root_dir: /home/udit/Desktop/Person_Detection/VisDrone2019-MOT-val
-  sequences_dir: sequences
-  target_class_id: 0
 detection:
   conf_threshold: 0.35
   input_size:
@@ -26,23 +24,16 @@ detection:
   iou_threshold: 0.45
   max_detections: 300
   model_name: models/best.pt
-  min_box_area: 400  # Minimum 20x20 pixels for valid person
   overlap_ratio: 0.2
   slice_height: 480
   slice_width: 480
-  small_object_threshold: 32
-  use_p2: true
   use_sahi: false
+  min_box_area: 400
 edge_optimization:
-  batch_size: 1
-  max_memory_mb: 4000
-  target_device: jetson
   use_fp16: false
-  use_tensorrt: false
 inference:
   end_frame: -1
   output_fps: 30
-  output_video_name: tracking_output.mp4
   sequence: uav0000305_00000_v
   start_frame: 0
 logging:
@@ -50,10 +41,8 @@ logging:
   log_dir: outputs/logs
   save_to_file: true
 tracking:
-  ap_thresh: 0.6
   match_thresh: 0.8
   max_age: 30
-  method: bytetrack
   min_track_length: 1
   proximity_thresh: 0.5
   std_weight_position: 0.1
